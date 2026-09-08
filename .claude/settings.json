@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api:*)",
+      "Bash(gh auth status)",
+      "Bash(gh repo list:*)",
+      "Bash(git config user.email)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git remote -v)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(curl -o /dev/null:*)"
+    ]
+  }
+}

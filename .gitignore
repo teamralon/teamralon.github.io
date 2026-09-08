@@ -1,0 +1,8 @@
+# claude code — personal, machine-specific permission grants; not meant to be shared
+.claude/settings.local.json
+
+# macos
+.DS_Store
+
+# windows
+Thumbs.db

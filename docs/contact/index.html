@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>contact — your name</title>
+  <meta name="description" content="get in touch with your name">
+  <meta property="og:title" content="contact — your name">
+  <meta property="og:description" content="get in touch">
+  <meta property="og:url" content="https://yourusername.github.io/contact">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <h1><img src="/favicon.svg" class="mark" alt=""><a href="/">your name</a></h1>
+  <p class="meta">contact</p>
+
+  <p>questions, ideas, or a bug in something of mine — this form reaches me directly.</p>
+  <p>you can also find me on <a href="https://github.com/yourusername">github</a>.</p>
+
+  <h2>send a message</h2>
+
+  <!-- the access_key below is a PUBLIC identifier, not a secret. it only grants "send mail to
+       the account owner" and web3forms' own docs say not to hide it. get yours free at
+       https://web3forms.com — no account needed, it's emailed to you. -->
+  <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="YOUR-WEB3FORMS-ACCESS-KEY">
+    <input type="hidden" name="subject" value="new message from yourusername.github.io">
+    <input type="hidden" name="from_name" value="yourusername.github.io">
+
+    <div class="field">
+      <label for="name">name</label>
+      <input type="text" id="name" name="name" required autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="email">email</label>
+      <input type="email" id="email" name="email" required autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="message">message</label>
+      <textarea id="message" name="message" required></textarea>
+    </div>
+
+    <!-- honeypot: hidden from humans, irresistible to bots -->
+    <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
+
+    <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
+
+    <button type="submit">send</button>
+    <p id="form-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <p>what happens to what you send is described on the <a href="/privacy">privacy</a> page.</p>
+
+  <footer>
+    &copy;2026 your name<span class="sep">·</span><a href="/">home</a><span class="sep">·</span><a href="/writing">writing</a><span class="sep">·</span><a href="/now">now</a><span class="sep">·</span><a href="/uses">uses</a><span class="sep">·</span><a href="/resume">resume</a><span class="sep">·</span><span class="here" aria-current="page">contact</span><span class="sep">·</span><a href="/privacy">privacy</a>
+  </footer>
+
+  <!-- loads hcaptcha; the only third-party script on the site, and only on this page.
+       adding a third-party script anywhere else makes /privacy factually wrong. -->
+  <script src="https://web3forms.com/client/script.js" async defer></script>
+  <script>
+    // progressive enhancement: without js the form still posts normally to web3forms
+    const form = document.getElementById('contact-form');
+    const statusEl = document.getElementById('form-status');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button');
+      button.disabled = true;
+      statusEl.className = '';
+      statusEl.textContent = 'sending…';
+
+      // web3forms requires js submissions to confirm the captcha is solved before posting
+      const captcha = form.querySelector('[name="h-captcha-response"]');
+      if (!captcha || !captcha.value) {
+        statusEl.className = 'err';
+        statusEl.textContent = 'please complete the captcha first.';
+        button.disabled = false;
+        return;
+      }
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          statusEl.className = 'ok';
+          statusEl.textContent = 'sent. thanks — i\'ll get back to you.';
+          form.reset();
+        } else {
+          statusEl.className = 'err';
+          statusEl.textContent = result.message || 'something went wrong. try github instead?';
+        }
+      } catch {
+        statusEl.className = 'err';
+        statusEl.textContent = 'network error. try github instead?';
+      }
+
+      button.disabled = false;
+    });
+  </script>
+
+</body>
+
+</html>

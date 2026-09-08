@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- placeholder mark. swap the glyph below for your initial, or replace this file
+       entirely. the two colours here mirror the bg and accent-2 tokens in style.css.
+       note: an xml comment cannot contain a double hyphen, so css custom property
+       names are spelled without their leading dashes anywhere inside svg comments. -->
+  <rect width="64" height="64" rx="12" fill="#111111"/>
+  <text x="32" y="46" text-anchor="middle" fill="#ff6a00"
+        font-family="SF Mono, Menlo, Consolas, monospace" font-size="38" font-weight="bold">~</text>
+</svg>
