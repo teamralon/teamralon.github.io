@@ -7,13 +7,13 @@ Add a new page: $ARGUMENTS
 
 1. **Create `docs/<name>/index.html`** — not `docs/<name>.html`. The clean URL comes from the
    directory-index behavior; GitHub Pages has no `.html` stripping.
-2. **Copy an existing sub-page** (`docs/now/index.html` is the simplest) so the head block, the
+2. **Copy an existing sub-page** (`docs/privacy/index.html` is the simplest) so the head block, the
    `<h1>` that links home, and the `.meta` line all match. Update `<title>`, the description meta,
    and the `.meta` text.
 3. **Update the footer on every single page**, including `docs/404.html`. Each footer lists every
    page that exists. On each page, the entry for that page is `<span class="here"
-   aria-current="page">` and the rest are `<a>`. Pages not themselves listed in the footer —
-   `404.html` and individual posts — have no `here` at all.
+   aria-current="page">` and the rest are `<a>`. `404.html` is the one page with no `here` at all,
+   since it isn't any of the footer's entries.
    Write footer markup with **no whitespace between tags**: `.sep { margin: 0 8px }` supplies the
    spacing, and HTML whitespace-collapsing would otherwise add gaps on top of it.
 4. **Link to it** from wherever it belongs on the home page, if it belongs there.

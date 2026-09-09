@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>contact — your name</title>
-  <meta name="description" content="get in touch with your name">
-  <meta property="og:title" content="contact — your name">
+  <title>contact — team ralon</title>
+  <meta name="description" content="get in touch with team ralon">
+  <meta property="og:title" content="contact — team ralon">
   <meta property="og:description" content="get in touch">
-  <meta property="og:url" content="https://yourusername.github.io/contact">
+  <meta property="og:url" content="https://teamralon.github.io/contact">
   <meta property="og:type" content="website">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -16,11 +16,12 @@
 
 <body>
 
-  <h1><img src="/favicon.svg" class="mark" alt=""><a href="/">your name</a></h1>
+  <h1><img src="/favicon.svg" class="mark" alt=""><a href="/">team ralon</a></h1>
   <p class="meta">contact</p>
 
-  <p>questions, ideas, or a bug in something of mine — this form reaches me directly.</p>
-  <p>you can also find me on <a href="https://github.com/yourusername">github</a>.</p>
+  <p>questions, ideas, or a bug in something we made — this form reaches us directly.
+    it's also where glasshole support and privacy questions land.</p>
+  <p>you can also find us on <a href="https://github.com/teamralon">github</a>.</p>
 
   <h2>send a message</h2>
 
@@ -28,9 +29,9 @@
        the account owner" and web3forms' own docs say not to hide it. get yours free at
        https://web3forms.com — no account needed, it's emailed to you. -->
   <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-    <input type="hidden" name="access_key" value="YOUR-WEB3FORMS-ACCESS-KEY">
-    <input type="hidden" name="subject" value="new message from yourusername.github.io">
-    <input type="hidden" name="from_name" value="yourusername.github.io">
+    <input type="hidden" name="access_key" value="008a2a0b-9325-46b1-8771-4b3f134dbc72">
+    <input type="hidden" name="subject" value="new message from teamralon.github.io">
+    <input type="hidden" name="from_name" value="teamralon.github.io">
 
     <div class="field">
       <label for="name">name</label>
@@ -57,7 +58,7 @@
   <p>what happens to what you send is described on the <a href="/privacy">privacy</a> page.</p>
 
   <footer>
-    &copy;2026 your name<span class="sep">·</span><a href="/">home</a><span class="sep">·</span><a href="/writing">writing</a><span class="sep">·</span><a href="/now">now</a><span class="sep">·</span><a href="/uses">uses</a><span class="sep">·</span><a href="/resume">resume</a><span class="sep">·</span><span class="here" aria-current="page">contact</span><span class="sep">·</span><a href="/privacy">privacy</a>
+    &copy;2026 team ralon<span class="sep">·</span><a href="/">home</a><span class="sep">·</span><a href="/glasshole/">glasshole</a><span class="sep">·</span><a href="/support">support</a><span class="sep">·</span><span class="here" aria-current="page">contact</span><span class="sep">·</span><a href="/privacy">privacy</a>
   </footer>
 
   <!-- loads hcaptcha; the only third-party script on the site, and only on this page.
@@ -94,7 +95,7 @@
 
         if (result.success) {
           statusEl.className = 'ok';
-          statusEl.textContent = 'sent. thanks — i\'ll get back to you.';
+          statusEl.textContent = 'sent. thanks — we\'ll get back to you.';
           form.reset();
         } else {
           statusEl.className = 'err';

@@ -10,8 +10,8 @@
   --border: #2a2a2a;       /* all borders and rules */
   --border-focus: #454545; /* input focus ring */
   --dim: #666666;          /* footer, labels, generated middots */
-  --accent: #4ec94e;       /* links, buttons, success — the site's signature colour */
-  --accent-2: #ff6a00;     /* tags, inline code, errors — used sparingly */
+  --accent: #ff6a00;       /* links, buttons, success — the site's signature colour */
+  --accent-2: #4d9be6;     /* tags, inline code, errors — used sparingly */
 }
 
 /* base */
