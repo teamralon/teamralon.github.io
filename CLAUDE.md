@@ -108,6 +108,12 @@ files in sync if either URL ever moves.
 
 The app page currently says "in development" with no download link — there's no shipped app yet.
 
+## Sizerizer (the app)
+
+`docs/sizerizer/support/` and `docs/sizerizer/privacy/` are the support and privacy pages for the App
+Store listing of `lisaralon/sizerizer` (private). They are standalone: they carry their own footer and
+are not in the shared one. Keep both URLs working, the listing points at them.
+
 ## Shipping the glasshole page
 
 When the app is ready to ship:
